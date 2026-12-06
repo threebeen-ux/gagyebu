@@ -369,7 +369,7 @@ function parseNoti(r){
   const base={d:m[1],t:m[2]};
   if(/신한/.test(txt)&&/승인|결제|취소/.test(txt)){if(/취소/.test(txt))amt=-amt;
     const g=txt.match(/\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2}\s+(.+?)(?:\s+누적|\s+잔여|$)/);const desc=g?g[1].trim():'신한카드 결제';
-    return {...base,src:'신한카드',desc,amt,cat:classify(desc),memo:'알림 확인'}}
+    return {...base,src:'신한카드',desc,amt,cat:'제외',memo:'신한(개인이면 분류 바꾸기)'}}
   const kp=txt.match(/([\d,]+)\s*원을\s*(받았어요|보냈어요)/);
   if(kp){const who=String(r[2]||'').replace(/^카카오톡\s*/,'').trim()||'상대';const a=numv(kp[1]);
     if(kp[2]==='받았어요')return {...base,src:'카카오페이',desc:who+'에게 보냄',amt:a,cat:'식비',memo:'정산 보냄(점심 아니면 분류 바꾸기)'};
