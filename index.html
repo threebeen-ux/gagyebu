@@ -376,7 +376,7 @@ function parseNoti(r){
     return {...base,src:'카카오페이',desc:who+'에게 받음',amt:-a,cat:'식비',memo:'정산 받음(점심 아니면 분류 바꾸기)'}}
   if(/케이뱅크/.test(r[2]||'')){const k=String(r[3]||'').match(/(출금|입금|결제)\s*([\d,]+)\s*원\s*\n?\s*([^|\n]+?)\s*\|/);if(!k||k[1]==='입금')return null;
     const desc=k[3].trim();if(/더지코|카드대금|신한카드|삼성카드/.test(desc))return null;const a=numv(k[2]);
-    if(/카카오페이/.test(desc))return {...base,src:'케이뱅크',desc:'카카오페이 충전',amt:a,cat:'미분류',memo:'카카오페이로 쓴 돈(용도 확인)'};
+    if(/카카오페이/.test(desc))return null; // 카카오페이 충전은 뺌(형님 12-06)
     return {...base,src:'케이뱅크',desc,amt:a,cat:classify(desc),memo:'알림'}}
   if(/카카오페이/.test(txt)){if(/뉴스|광고|이벤트/.test(txt))return null;if(/받|입금/.test(txt))return {...base,src:'카카오페이',desc:'카카오페이 받음',amt:-amt,cat:'식비',memo:'정산 받음 확인'};
     if(/보냈|송금|보냄/.test(txt))return {...base,src:'카카오페이',desc:'카카오페이 보냄',amt,cat:'식비',memo:'정산 보냄 확인'};return null}
