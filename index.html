@@ -370,6 +370,10 @@ function parseNoti(r){
   if(/신한/.test(txt)&&/승인|결제|취소/.test(txt)){if(/취소/.test(txt))amt=-amt;
     const g=txt.match(/\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2}\s+(.+?)(?:\s+누적|\s+잔여|$)/);const desc=g?g[1].trim():'신한카드 결제';
     return {...base,src:'신한카드',desc,amt,cat:classify(desc),memo:'알림 확인'}}
+  const kp=txt.match(/([\d,]+)\s*원을\s*(받았어요|보냈어요)/);
+  if(kp){const who=String(r[2]||'').replace(/^카카오톡\s*/,'').trim()||'상대';const a=numv(kp[1]);
+    if(kp[2]==='받았어요')return {...base,src:'카카오페이',desc:who+'에게 보냄',amt:a,cat:'식비',memo:'정산 보냄(점심 아니면 분류 바꾸기)'};
+    return {...base,src:'카카오페이',desc:who+'에게 받음',amt:-a,cat:'식비',memo:'정산 받음(점심 아니면 분류 바꾸기)'}}
   if(/케이뱅크/.test(r[2]||'')){const k=String(r[3]||'').match(/(출금|입금|결제)\s*([\d,]+)\s*원\s*\n?\s*([^|\n]+?)\s*\|/);if(!k||k[1]==='입금')return null;
     const desc=k[3].trim();if(/더지코|카드대금|신한카드|삼성카드/.test(desc))return null;const a=numv(k[2]);
     if(/카카오페이/.test(desc))return {...base,src:'케이뱅크',desc:'카카오페이 충전',amt:a,cat:'미분류',memo:'카카오페이로 쓴 돈(용도 확인)'};
